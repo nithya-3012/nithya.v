@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Profile · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Account</span><h1>My Profile</h1></div></div>
+<div class="profile-summary"><div class="avatar">{{ current_user.name[0] }}</div><div><strong>{{ current_user.name }}</strong><br><small class="meta">{{ current_user.roll_number or '' }} · {{ current_user.department or '' }}</small></div></div>
+<div class="stats-grid" style="margin-bottom:12px"><div class="stat-card"><span>Registered</span><strong>{{ stats[0] }}</strong></div><div class="stat-card"><span>Attended</span><strong>{{ stats[1] }}</strong></div></div>
+<form class="form-card" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="grid-form"><div><label>Full name</label><input name="name" value="{{ current_user.name }}" required></div><div><label>Department</label><input name="department" value="{{ current_user.department or '' }}"></div><div><label>Phone</label><input name="phone" value="{{ current_user.phone or '' }}"></div><div><label>New password</label><input name="password" type="password" minlength="8" placeholder="Leave blank to keep"></div><div class="full"><label>Email</label><input value="{{ current_user.email }}" disabled></div></div><button class="btn primary" style="width:100%">Save changes</button></form>
+{% endblock %}

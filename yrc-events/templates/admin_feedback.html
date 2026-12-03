@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Student Feedback · YRC{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><span class="eyebrow">Admin review</span><h1>Student Feedback</h1></div>
+</div>
+
+<div class="stats-grid" style="margin-bottom:12px">
+  <div class="stat-card"><span>Total feedback</span><strong>{{ total }}</strong></div>
+  <div class="stat-card"><span>Average rating</span><strong>{{ average }} / 5</strong></div>
+</div>
+
+{% for item in feedback %}
+<article class="alert-card">
+  <div class="page-head"><div><strong>{{ item.name }}</strong><br><small class="meta">{{ item.roll_number or '-' }} · {{ item.department or '-' }}</small></div><span class="tag">{{ item.rating }} / 5</span></div>
+  <p><strong>{{ item.event_title or 'General feedback' }}</strong></p>
+  <p>{{ item.message }}</p>
+  <small class="meta">Submitted {{ item.created_at }}</small>
+</article>
+{% else %}
+<div class="card" style="padding:18px">No student feedback has been submitted yet.</div>
+{% endfor %}
+{% endblock %}

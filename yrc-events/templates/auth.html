@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Account · YRC{% endblock %}
+{% block content %}
+<section class="auth-shell"><div class="form-card auth-card">
+  <span class="eyebrow">Youth Red Cross</span>
+  <h1>{{ 'Create account' if mode=='register' else 'Welcome back' }}</h1>
+  <div class="tabs"><a class="{{ 'active' if mode=='login' }}" href="{{ url_for('auth', mode='login', role=request.args.get('role','')) }}">Log in</a>{% if request.args.get('role') != 'admin' %}<a class="{{ 'active' if mode=='register' }}" href="{{ url_for('auth', mode='register', role='student') }}">Student register</a>{% endif %}</div>
+  {% if mode=='register' %}
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="register">
+    <div class="grid-form"><div><label>Full name</label><input name="name" required></div><div><label>Roll number</label><input name="roll_number" required></div><div><label>Department</label><input name="department" required></div><div><label>Phone number</label><input name="phone" inputmode="tel" required></div><div class="full"><label>Email address</label><input name="email" type="email" required></div><div class="full"><label>Password</label><input name="password" type="password" minlength="8" required></div></div>
+    <button class="btn primary" style="width:100%">Create account</button>
+  </form>
+  {% else %}
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="login"><label>Email address</label><input name="email" type="email" required><label>Password</label><input name="password" type="password" required><button class="btn primary" style="width:100%">Log in</button></form>
+  {% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}YRC Events{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'</script>
+</head>
+<body>
+  {% if current_user %}
+  <header class="topbar"><a class="app-name" href="{{ url_for('home') }}"><span class="app-icon">Y</span><span>YRC Events</span></a><div class="top-actions"><button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button><a class="logout" href="{{ url_for('logout') }}">Log out</a></div></header>
+  {% endif %}
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flashes">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% if error %}<main class="phone-shell error-page"><h1>{{ error }}</h1><p>Page unavailable.</p></main>{% else %}<main class="phone-shell">{% block content %}{% endblock %}</main>{% endif %}
+  {% if current_user %}
+  <nav class="bottom-tabs">
+    {% if current_user.role == 'admin' %}
+      <a href="{{ url_for('admin_dashboard') }}"><span>▦</span><small>Dashboard</small></a>
+      <a href="{{ url_for('admin_events') }}"><span>●</span><small>Events</small></a>
+      <a href="{{ url_for('attendance') }}"><span>✓</span><small>Attendance</small></a>
+      <a href="{{ url_for('notify') }}"><span>✉</span><small>Notify</small></a>
+      <a href="{{ url_for('admin_feedback') }}"><span>★</span><small>Feedback</small></a>
+      <a href="{{ url_for('students') }}"><span>♙</span><small>Students</small></a>
+    {% else %}
+      <a href="{{ url_for('events') }}"><span>●</span><small>Events</small></a>
+      <a href="{{ url_for('participation') }}"><span>✓</span><small>Participation</small></a>
+      <a href="{{ url_for('alerts') }}" class="alert-tab"><span>♢<b>{{ unread_alerts }}</b></span><small>Alerts</small></a>
+      <a href="{{ url_for('feedback') }}"><span>★</span><small>Feedback</small></a>
+      <a href="{{ url_for('profile') }}"><span>♙</span><small>Profile</small></a>
+    {% endif %}
+  </nav>
+  {% endif %}
+  <script>document.querySelector('.theme-toggle')?.addEventListener('click',()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';localStorage.theme=d.dataset.theme})</script>
+</body>
+</html>

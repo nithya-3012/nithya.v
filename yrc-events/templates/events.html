@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Events · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Explore</span><h1>YRC Events</h1></div></div>
+<div class="toolbar"><a class="{{ 'active' if selected=='All' }}" href="{{ url_for('events') }}">All</a>{% for category in categories %}<a class="{{ 'active' if selected==category.category }}" href="{{ url_for('events', category=category.category) }}">{{ category.category }}</a>{% endfor %}</div>
+<div class="card-grid">{% for event in events %}<article class="event-card"><span class="tag">{{ event.category or 'Other' }}</span>{% if event.id in registered_ids %}<span class="tag" style="margin-left:5px;background:#e8f3ef;color:#23856b">Registered</span>{% endif %}<h3>{{ event.title }}</h3><p class="meta">{{ event.event_date }} · {{ event.event_time }}<br>{{ event.venue }}</p><p class="meta"><strong>{{ counts.get(event.id,0) }} / {{ event.capacity }}</strong> places taken</p><meter class="capacity-meter" min="0" max="{{ event.capacity }}" value="{{ counts.get(event.id,0) }}"></meter><a class="btn secondary" href="{{ url_for('event_detail', event_id=event.id) }}">View details</a></article>{% else %}<p>No events match this category.</p>{% endfor %}</div>
+{% endblock %}

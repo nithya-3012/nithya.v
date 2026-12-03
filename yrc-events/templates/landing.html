@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}YRC Events{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="eyebrow" style="color:#fff">Youth Red Cross</span>
+  <h1>Serve. Join.<br>Make a difference.</h1>
+  <p>Choose your dashboard to manage or join YRC activities.</p>
+</section>
+<div class="role-grid" style="margin-top:16px">
+  <a class="role-card admin-role" href="{{ url_for('auth', mode='login', role='admin') }}">
+    <span class="role-icon">A</span><strong>Admin dashboard</strong><small>Manage events, attendance and students</small>
+  </a>
+  <a class="role-card student-role" href="{{ url_for('auth', mode='register', role='student') }}">
+    <span class="role-icon">S</span><strong>Student dashboard</strong><small>Register, participate and view alerts</small>
+  </a>
+</div>
+<div class="page-head" style="margin-top:22px"><div><span class="eyebrow">Coming up</span><h1>Next events</h1></div></div>
+<div class="card-grid">
+{% for event in events %}
+<article class="event-card"><span class="tag">{{ event.category }}</span><h3>{{ event.title }}</h3><p class="meta">{{ event.event_date }} · {{ event.event_time }}<br>{{ event.venue }}</p><a class="btn secondary" href="{{ url_for('event_detail', event_id=event.id) }}">View event</a></article>
+{% else %}<p>No upcoming events yet.</p>{% endfor %}
+</div>
+{% endblock %}

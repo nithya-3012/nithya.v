@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.title }} · YRC{% endblock %}
+{% block content %}
+<div class="detail-card">
+  <span class="tag">{{ event.category or 'Other' }}</span><h1>{{ event.title }}</h1><p class="meta">{{ event.event_date }} · {{ event.event_time }}<br>{{ event.venue }}</p>
+  <p>{{ event.description }}</p><strong>{{ count }} / {{ event.capacity }} places taken</strong>
+  <meter class="capacity-meter" min="0" max="{{ event.capacity }}" value="{{ count }}"></meter>
+  {% if current_user %}
+  {% set past = event.event_date < current_date %}
+  <form method="post" action="{{ url_for('participate', event_id=event.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn {{ 'secondary' if registered else 'primary' }}" style="width:100%" {% if (not registered and (count >= event.capacity or past)) or (registered and attendance_status != 'pending') %}disabled{% endif %}>{{ ('Attendance recorded' if registered and attendance_status != 'pending' else ('Cancel registration' if registered else ('Event full' if count >= event.capacity else ('Event ended' if past else 'Register now')))) }}</button></form>
+  {% else %}<a class="btn primary" style="width:100%" href="{{ url_for('auth', mode='login') }}">Log in to register</a>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Manage Events · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Management</span><h1>Events</h1></div><a class="btn primary" href="{{ url_for('event_form') }}">New event</a></div>
+<div class="table-card"><table><thead><tr><th>Event</th><th>Category</th><th>Date</th><th>Venue</th><th>Actions</th></tr></thead><tbody>{% for event in events %}<tr><td><strong>{{ event.title }}</strong></td><td>{{ event.category }}</td><td>{{ event.event_date }}</td><td>{{ event.venue }}</td><td><a class="btn secondary" href="{{ url_for('event_form', event_id=event.id) }}">Edit</a> <form method="post" action="{{ url_for('delete_event', event_id=event.id) }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn" style="background:#f4e7e9;color:#c8102e" onclick="return confirm('Delete this event?')">Delete</button></form></td></tr>{% else %}<tr><td colspan="5">No events created.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

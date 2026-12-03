@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}My Participation · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">My activity</span><h1>Participation</h1></div></div>
+<div class="card-grid" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><div class="stat-card"><span>Registered</span><strong>{{ participations|length }}</strong></div><div class="stat-card"><span>Attended</span><strong>{{ participations|selectattr('attendance_status','equalto','present')|list|length }}</strong></div></div>
+{% for row in participations %}<article class="card" style="padding:16px;margin-bottom:10px"><span class="tag">{{ row.category }}</span><h3>{{ row.title }}</h3><p class="meta">{{ row.event_date }} · {{ row.venue }}</p><strong class="status-{{ row.attendance_status or 'pending' }}">{{ 'Present' if row.attendance_status=='present' else ('Absent' if row.attendance_status=='absent' else 'Attendance pending') }}</strong></article>{% else %}<div class="card" style="padding:18px">You have not registered for an event yet.</div>{% endfor %}
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Alerts · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Stay informed</span><h1>Alerts</h1></div></div>
+{% for alert in alerts %}<article class="alert-card"><span class="tag">New</span><h3>{{ alert.title or 'YRC announcement' }}</h3><p>{{ alert.message }}</p><small class="meta">{{ alert.created_at }}</small></article>{% else %}<div class="card" style="padding:18px">No new alerts.</div>{% endfor %}
+{% endblock %}

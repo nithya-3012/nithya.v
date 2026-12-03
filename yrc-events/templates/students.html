@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Students · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Directory</span><h1>Students</h1></div></div>
+<div class="table-card"><table><thead><tr><th>Name</th><th>Roll no.</th><th>Department</th><th>Registered</th><th>Attended</th><th>Action</th></tr></thead><tbody>{% for student in students %}<tr><td><strong>{{ student.name }}</strong></td><td>{{ student.roll_number or '-' }}</td><td>{{ student.department or '-' }}</td><td>{{ student.registered_count or 0 }}</td><td>{{ student.attended_count or 0 }}</td><td><form method="post" action="{{ url_for('toggle_student', user_id=student.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn {{ 'secondary' if student.blocked else 'primary' }}">{{ 'Unblock' if student.blocked else 'Block' }}</button></form></td></tr>{% else %}<tr><td colspan="6">No students registered.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

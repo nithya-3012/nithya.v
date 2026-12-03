@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Feedback · YRC{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><span class="eyebrow">Student dashboard</span><h1>Feedback</h1></div>
+</div>
+
+<div class="stats-grid" style="margin-bottom:12px">
+  <div class="stat-card"><span>Feedback sent</span><strong>{{ total }}</strong></div>
+  <div class="stat-card"><span>Average rating</span><strong>{{ average }} / 5</strong></div>
+</div>
+
+<form class="form-card" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Event</label>
+  <select name="event_id">
+    <option value="">General feedback</option>
+    {% for event in events %}<option value="{{ event.id }}">{{ event.title }}</option>{% endfor %}
+  </select>
+
+  <label>Rating</label>
+  <select name="rating" required>
+    <option value="">Choose a rating</option>
+    <option value="5">5 - Excellent</option>
+    <option value="4">4 - Very good</option>
+    <option value="3">3 - Good</option>
+    <option value="2">2 - Needs improvement</option>
+    <option value="1">1 - Poor</option>
+  </select>
+
+  <label>Feedback</label>
+  <textarea name="message" minlength="5" maxlength="1000" required placeholder="Share your experience or suggestion..."></textarea>
+  <button class="btn primary" style="width:100%">Submit feedback</button>
+</form>
+
+<section class="admin-section">
+  <h3>My submissions</h3>
+  {% for item in feedback %}
+  <article class="alert-card">
+    <strong>{{ item.title or 'General feedback' }}</strong>
+    <p>{{ item.message }}</p>
+    <small class="meta">{{ item.rating }} / 5 · {{ item.created_at }}</small>
+  </article>
+  {% else %}
+  <p class="meta">No feedback submitted yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

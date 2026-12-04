@@ -1,0 +1,7 @@
+{% extends 'yrc_events/base.html' %}
+{% block title %}My Participation · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">My activity</span><h1>Participation</h1></div></div>
+<div class="card-grid" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><div class="stat-card"><span>Registered</span><strong>{{ participations|length }}</strong></div><div class="stat-card"><span>Attended</span><strong>{{ attended_count }}</strong></div></div>
+{% for row in participations %}<article class="card" style="padding:16px;margin-bottom:10px"><span class="tag">{{ row.event.category }}</span><h3>{{ row.event.title }}</h3><p class="meta">{{ row.event.event_date }} · {{ row.event.venue }}</p><strong class="status-{{ row.attendance_status }}">{{ row.get_attendance_status_display }}</strong></article>{% empty %}<div class="card" style="padding:18px">You have not registered for an event yet.</div>{% endfor %}
+{% endblock %}

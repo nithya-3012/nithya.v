@@ -1,0 +1,31 @@
+{% extends 'yrc_events/base.html' %}
+{% block title %}Account · YRC{% endblock %}
+{% block content %}
+<section class="auth-shell"><div class="form-card auth-card">
+  <span class="eyebrow">Youth Red Cross</span>
+  <h1>{% if mode == 'register' %}Create account{% else %}Welcome back{% endif %}</h1>
+  <div class="tabs">
+    <a class="{% if mode == 'login' %}active{% endif %}" href="{% url 'login' %}?role={{ role }}">Log in</a>
+    {% if role != 'admin' %}<a class="{% if mode == 'register' %}active{% endif %}" href="{% url 'login' %}?mode=register&role=student">Student register</a>{% endif %}
+  </div>
+  {% if mode == 'register' %}
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="register"><input type="hidden" name="role" value="student">
+    <div class="grid-form">
+      <div><label for="id_name">Full name</label><input id="id_name" name="name" required autocomplete="name"></div>
+      <div><label for="id_roll_number">Roll number</label><input id="id_roll_number" name="roll_number" required></div>
+      <div><label for="id_department">Department</label><input id="id_department" name="department" required></div>
+      <div><label for="id_phone">Phone number</label><input id="id_phone" name="phone" inputmode="tel" required></div>
+      <div class="full"><label for="id_email">Email address</label><input id="id_email" name="email" type="email" required autocomplete="email"></div>
+      <div class="full"><label for="id_password">Password</label><input id="id_password" name="password" type="password" minlength="8" required autocomplete="new-password"></div>
+    </div>
+    <button class="btn primary" style="width:100%">Create account</button>
+  </form>
+  {% else %}
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="login"><input type="hidden" name="role" value="{{ role }}">
+    <label for="id_email">Email address</label><input id="id_email" name="email" type="email" required autocomplete="email">
+    <label for="id_password">Password</label><input id="id_password" name="password" type="password" required autocomplete="current-password">
+    <button class="btn primary" style="width:100%">Log in</button>
+  </form>
+  {% endif %}
+</div></section>
+{% endblock %}

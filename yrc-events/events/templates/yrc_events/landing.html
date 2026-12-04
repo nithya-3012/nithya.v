@@ -1,0 +1,25 @@
+{% extends 'yrc_events/base.html' %}
+{% block title %}YRC Events · Serve. Join. Make a difference.{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="eyebrow" style="color:#fff">Youth Red Cross</span>
+  <h1>Serve. Join.<br>Make a difference.</h1>
+  <p>Find campus events, volunteer with your community and make every act of service count.</p>
+  <div class="detail-actions">
+    <a class="btn secondary" href="{% url 'events' %}">Explore events</a>
+    {% if not user.is_authenticated %}<a class="btn secondary" href="{% url 'login' %}?mode=register&role=student">Join YRC</a>{% endif %}
+  </div>
+</section>
+{% if not user.is_authenticated %}
+<div class="role-grid" style="margin-top:16px">
+  <a class="role-card admin-role" href="{% url 'login' %}?role=admin"><span class="role-icon">A</span><strong>Coordinator login</strong><small>Manage events, attendance and students</small></a>
+  <a class="role-card student-role" href="{% url 'login' %}?mode=register&role=student"><span class="role-icon">S</span><strong>Student registration</strong><small>Register, participate and view alerts</small></a>
+</div>
+{% endif %}
+<div class="page-head" style="margin-top:22px"><div><span class="eyebrow">Coming up</span><h1>Next events</h1></div><a href="{% url 'events' %}">See all</a></div>
+<div class="card-grid">
+{% for event in events %}
+  <article class="event-card"><span class="tag">{{ event.category }}</span><h3>{{ event.title }}</h3><p class="meta">{{ event.event_date }} · {{ event.event_time }}<br>{{ event.venue }}</p><a class="btn secondary" href="{% url 'event_detail' event.id %}">View event</a></article>
+{% empty %}<p>No upcoming events yet.</p>{% endfor %}
+</div>
+{% endblock %}

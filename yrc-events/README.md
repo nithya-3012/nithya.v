@@ -1,30 +1,35 @@
 # YRC Events
 
-A mobile-first Youth Red Cross event management system built with Flask and SQLite.
+A Youth Red Cross (YRC) event management website for colleges, built with Python, Django and SQLite. Students can browse and register for events, check attendance, manage their profile and receive notifications. Coordinators can manage events, attendance, students and notifications.
 
 ## Run locally
 
 ```powershell
 cd yrc-events
-py -3.12 -m pip install -r requirements.txt
-py -3.12 app.py
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed
+python manage.py runserver
 ```
 
-Open `http://127.0.0.1:5000`.
+Open <http://127.0.0.1:8000>.
 
-## Demo accounts
-
-- Administrator: `admin@yrc.com` / `admin123`
-- Student: `student@yrc.edu` / `student123`
+The seed command creates the coordinator account `admin@yrc.com` with password `Admin@123`, plus sample events. Change the coordinator password after the first login.
 
 ## Features
 
-- Student registration and login
-- Role-based student and administrator navigation
-- Event registration and cancellation rules
-- Participation and attendance tracking
-- Admin event, student, notification, and CSV management
-- CSRF protection, password hashing, two-hour sessions, and blocked accounts
-- Light and dark themes
+- Student registration and profile management
+- Browse upcoming and past events; register or cancel
+- Present, absent and pending attendance status
+- Student notifications and event feedback
+- Coordinator dashboard with registrations and attendance rate
+- Event creation, editing and deletion
+- Attendance management and CSV export
+- Notifications and student account blocking
+- CSRF protection, hashed passwords and two-hour sessions
 
-SQLite creates `yrc_events.db` automatically on first launch.
+## Tests
+
+```powershell
+python manage.py test
+```

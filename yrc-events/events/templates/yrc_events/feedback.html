@@ -1,0 +1,16 @@
+{% extends 'yrc_events/base.html' %}
+{% block title %}Feedback · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Student dashboard</span><h1>Feedback</h1></div></div>
+<div class="stats-grid" style="margin-bottom:12px"><div class="stat-card"><span>Feedback sent</span><strong>{{ total }}</strong></div><div class="stat-card"><span>Average rating</span><strong>{{ average }} / 5</strong></div></div>
+<form class="form-card" method="post">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="flash danger">{{ form.non_field_errors }}</div>{% endif %}
+  <label for="{{ form.event.id_for_label }}">Event (optional)</label>{{ form.event }}{{ form.event.errors }}
+  <label for="{{ form.rating.id_for_label }}">Rating</label>{{ form.rating }}{{ form.rating.errors }}
+  <label for="{{ form.message.id_for_label }}">Feedback</label>{{ form.message }}{{ form.message.errors }}
+  <button class="btn primary" style="width:100%">Submit feedback</button>
+</form>
+<section class="admin-section"><h3>My submissions</h3>
+{% for item in feedback %}<article class="alert-card"><strong>{% if item.event %}{{ item.event.title }}{% else %}General feedback{% endif %}</strong><p>{{ item.message }}</p><small class="meta">{{ item.rating }} / 5 · {{ item.created_at }}</small></article>{% empty %}<p class="meta">No feedback submitted yet.</p>{% endfor %}
+</section>
+{% endblock %}

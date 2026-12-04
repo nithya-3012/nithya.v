@@ -1,0 +1,13 @@
+{% extends 'yrc_events/base.html' %}
+{% block title %}Notifications · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Communication</span><h1>Send notification</h1></div></div>
+<form class="form-card" method="post">{% csrf_token %}
+  <label for="id_title">Title</label><input id="id_title" name="title" maxlength="180" required>
+  <label for="id_message">Message</label><textarea id="id_message" name="message" required></textarea>
+  <label for="id_audience">Audience</label><select id="id_audience" name="audience"><option value="all">All students</option><option value="event">Registered for an event</option></select>
+  <label for="id_event">Event</label><select id="id_event" name="event_id"><option value="">Choose event</option>{% for event in events %}<option value="{{ event.id }}">{{ event.title }}</option>{% endfor %}</select>
+  <button class="btn primary" style="width:100%">Send notification</button>
+</form>
+<section class="admin-section"><h3>Sent messages</h3>{% for alert in alerts %}<article class="alert-card"><strong>{{ alert.title }}</strong><p>{{ alert.message }}</p><small class="meta">{{ alert.get_audience_display }} · {{ alert.created_at }}</small></article>{% empty %}<p class="meta">No messages sent.</p>{% endfor %}</section>
+{% endblock %}

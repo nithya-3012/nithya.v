@@ -1,0 +1,16 @@
+{% extends 'yrc_events/base.html' %}
+{% block title %}Attendance · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Coordinator tools</span><h1>Attendance</h1></div>{% if event %}<a class="btn secondary" href="?export=1">Export CSV</a>{% endif %}</div>
+{% if event %}
+<form method="get" style="margin-bottom:12px"><label for="event-select">Choose event</label><select id="event-select" name="event_id" onchange="this.form.submit()">{% for item in events %}<option value="{{ item.id }}" {% if item.id == event.id %}selected{% endif %}>{{ item.title }}</option>{% endfor %}</select></form>
+<div class="detail-actions"><form method="post">{% csrf_token %}<input type="hidden" name="action" value="mark_all"><button class="btn primary">Mark all present</button></form><form method="post">{% csrf_token %}<input type="hidden" name="action" value="clear_all"><button class="btn secondary">Clear all</button></form></div>
+<div class="attendance-list" style="margin-top:12px">
+{% for row in rows %}<article class="attendance-row"><div><strong>{{ row.user.name }}</strong><br><small class="meta">{{ row.user.roll_number|default:'-' }} · {{ row.user.department|default:'-' }}</small></div><div class="attendance-actions">
+<form method="post">{% csrf_token %}<input type="hidden" name="user_id" value="{{ row.user_id }}"><input type="hidden" name="status" value="present"><button class="{% if row.attendance_status == 'present' %}active-present{% endif %}">Present</button></form>
+<form method="post">{% csrf_token %}<input type="hidden" name="user_id" value="{{ row.user_id }}"><input type="hidden" name="status" value="absent"><button class="{% if row.attendance_status == 'absent' %}active-absent{% endif %}">Absent</button></form>
+<form method="post">{% csrf_token %}<input type="hidden" name="user_id" value="{{ row.user_id }}"><input type="hidden" name="status" value="pending"><button>Clear</button></form>
+</div></article>{% empty %}<div class="card" style="padding:16px">No registered students.</div>{% endfor %}
+</div>
+{% else %}<div class="card" style="padding:16px">Create an event to manage attendance.</div>{% endif %}
+{% endblock %}

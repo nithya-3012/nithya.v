@@ -1,0 +1,15 @@
+{% extends 'yrc_events/base.html' %}
+{% block title %}{{ event.title }} · YRC{% endblock %}
+{% block content %}
+<article class="detail-card">
+  <span class="tag">{{ event.category|default:'Other' }}</span><h1>{{ event.title }}</h1><p class="meta">{{ event.event_date }} · {{ event.event_time }}<br>{{ event.venue }}</p>
+  <p>{{ event.description|linebreaksbr }}</p><strong>{{ event.registration_count }} / {{ event.capacity }} places taken</strong>
+  <meter class="capacity-meter" min="0" max="{{ event.capacity }}" value="{{ event.registration_count }}"></meter>
+  {% if user.is_authenticated and user.role == 'student' %}
+    {% if participation %}<form method="post" action="{% url 'participate' event.id %}">{% csrf_token %}<button class="btn secondary" style="width:100%" {% if participation.attendance_status != 'pending' %}disabled{% endif %}>{% if participation.attendance_status == 'pending' %}Cancel registration{% else %}Attendance recorded{% endif %}</button></form>
+    {% elif event.status != 'upcoming' or event.is_past %}<button class="btn secondary" style="width:100%" disabled>Event ended</button>
+    {% elif event.registration_count >= event.capacity %}<button class="btn secondary" style="width:100%" disabled>Event full</button>
+    {% else %}<form method="post" action="{% url 'participate' event.id %}">{% csrf_token %}<button class="btn primary" style="width:100%">Register now</button></form>{% endif %}
+  {% elif not user.is_authenticated %}<a class="btn primary" style="width:100%" href="{% url 'login' %}">Log in to register</a>{% endif %}
+</article>
+{% endblock %}

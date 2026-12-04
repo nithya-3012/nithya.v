@@ -1,0 +1,12 @@
+{% extends 'yrc_events/base.html' %}
+{% block title %}{% if event %}Edit{% else %}Create{% endif %} Event · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Event details</span><h1>{% if event %}Edit event{% else %}Create event{% endif %}</h1></div></div>
+<form class="form-card" method="post">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="flash danger">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}
+  {% endfor %}
+  <button class="btn primary">{% if event %}Save changes{% else %}Create event{% endif %}</button> <a class="btn secondary" href="{% url 'admin_events' %}">Cancel</a>
+</form>
+{% endblock %}

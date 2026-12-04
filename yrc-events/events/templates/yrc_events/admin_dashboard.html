@@ -1,0 +1,12 @@
+{% extends 'yrc_events/base.html' %}
+{% block title %}Coordinator Dashboard · YRC{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">Coordinator overview</span><h1>Dashboard</h1></div></div>
+<div class="stats-grid">
+  <div class="stat-card"><span>Total events</span><strong>{{ stats.events }}</strong></div><div class="stat-card"><span>Upcoming</span><strong>{{ stats.upcoming }}</strong></div><div class="stat-card"><span>Students</span><strong>{{ stats.students }}</strong></div><div class="stat-card"><span>Registrations</span><strong>{{ stats.registrations }}</strong></div><div class="stat-card"><span>Notifications</span><strong>{{ stats.notifications }}</strong></div><div class="stat-card"><span>Attendance rate</span><strong>{{ stats.attendance_rate }}%</strong></div>
+</div>
+<div class="detail-actions" style="margin:14px 0;flex-wrap:wrap"><a class="btn primary" href="{% url 'event_new' %}">New event</a><a class="btn secondary" href="{% url 'notify' %}">Send notification</a><a class="btn secondary" href="{% url 'admin_feedback' %}">View feedback</a><a class="btn secondary" href="{% url 'export_events' %}">Export CSV</a></div>
+<section class="admin-section"><h3>Event progress</h3>{% for event in event_rows %}<article class="card" style="padding:14px;margin-bottom:8px"><strong>{{ event.title }}</strong><div class="meta">{{ event.registered_count }} registered · {{ event.present_count }} present · {{ event.absent_count }} absent</div><meter class="capacity-meter" min="0" max="{{ event.capacity }}" value="{{ event.registered_count }}"></meter></article>{% empty %}<p class="meta">No events have been created.</p>{% endfor %}</section>
+<section class="admin-section"><h3>Latest registrations</h3><div class="table-card"><table><thead><tr><th>Student</th><th>Roll no.</th><th>Event</th></tr></thead><tbody>{% for row in recent %}<tr><td>{{ row.user.name }}</td><td>{{ row.user.roll_number|default:'-' }}</td><td>{{ row.event.title }}</td></tr>{% empty %}<tr><td colspan="3">No registrations.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="admin-section"><h3>Recent notifications</h3>{% for alert in alerts %}<article class="alert-card"><strong>{{ alert.title }}</strong><p>{{ alert.message }}</p></article>{% empty %}<p class="meta">No notifications.</p>{% endfor %}</section>
+{% endblock %}
